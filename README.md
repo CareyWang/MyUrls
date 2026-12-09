@@ -24,6 +24,7 @@ MyUrls 是基于 Go 构建的短链接服务，使用 Redis 或 SQLite 存储映
 - [构建与编译](#构建与编译)
 - [日志与维护](#日志与维护)
 - [测试](#测试)
+- [常见问题](#常见问题)
 - [许可证](#许可证)
 
 ## 前置要求
@@ -409,6 +410,12 @@ MyUrls 内置基于 Lumberjack 的日志滚动机制。访问日志默认写入�
 ```bash
 go test -race ./...
 ```
+
+## 常见问题
+
+### 旧教程让我修改 `public/index.html` 里的 `const backend`，但找不到这一行？
+
+当前版本无需修改这一行（见 [#49](https://github.com/CareyWang/MyUrls/issues/49)）。前端页面向同源的 `/short` 发送 `POST` 请求。生成短链接所用的域名和协议由 `.env` 中的 `MYURLS_DOMAIN` 和 `MYURLS_PROTO` 设置（对应命令行参数 `-domain` 和 `-proto`）。修改配置后请重启服务。
 
 ## 许可证
 
